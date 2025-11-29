@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JustYearly — Essentials We Deliver</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#050816;
+  font-family:'Inter',sans-serif;
+  color:white;
+  padding-top:110px;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+  width:100%;
+  height:70px;
+  padding:22px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.28);
+  backdrop-filter:blur(12px);
+  position:fixed;
+  top:0;left:0;
+  z-index:50;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  font-size:24px;
+  font-weight:900;
+}
+.nav-logo{
+  width:42px;height:42px;
+  filter:drop-shadow(0 0 6px rgba(34,197,94,.7));
+}
+#burger{
+  width:36px;height:27px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+}
+#burger span{
+  width:100%;height:4px;background:white;border-radius:6px;
+  transition:.3s ease;
+}
+#burger.active span:nth-child(1){transform:translateY(11px) rotate(45deg)}
+#burger.active span:nth-child(2){opacity:0}
+#burger.active span:nth-child(3){transform:translateY(-11px) rotate(-45deg)}
+
+/* DRAWER */
+#menuDrawer{
+  position:fixed;
+  top:70px;right:-260px;
+  width:240px;
+  height:calc(100vh - 70px);
+  background:#0b1220;
+  border-left:1px solid rgba(255,255,255,0.12);
+  padding:28px;
+  transition:.35s ease-in-out;
+  z-index:100;
+}
+#menuDrawer.open{ right:0; }
+.drawer-link{
+  display:block;
+  padding:15px 0;
+  margin-bottom:16px;
+  font-size:20px;
+  font-weight:600;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  font-size:44px;
+  font-weight:900;
+  margin-bottom:30px;
+}
+
+/* GRID */
+.grid{
+  max-width:1050px;
+  margin:0 auto;
+  padding:0 20px 80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+  gap:28px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:26px;
+  padding:28px;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  transition:.35s ease;
+  cursor:pointer;
+}
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 28px rgba(56,189,248,0.45);
+}
+
+/* IMAGE */
+.card img{
+  width:88%;
+  border-radius:20px;
+  background:#0d1422;
+  padding:14px;
+  margin-bottom:18px;
+}
+
+/* TEXT */
+.card-title{
+  font-size:26px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+.card-desc{
+  font-size:17px;
+  opacity:.75;
+  line-height:1.45;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+ <div class="brand" onclick="location.href='homepage.html'">
+   <svg class="nav-logo" viewBox="0 0 120 120">
+     <rect x="10" y="25" width="100" height="85" rx="12" fill="#22c55e" stroke="white" stroke-width="6"/>
+     <rect x="10" y="25" width="100" height="22" fill="rgba(255,255,255,0.55)"/>
+     <rect x="32" y="10" width="10" height="20" rx="3" fill="white"/>
+     <rect x="78" y="10" width="10" height="20" rx="3" fill="white"/>
+     <text x="60" y="78" font-size="46" font-weight="900" text-anchor="middle" fill="white">$</text>
+   </svg>
+   JustYearly
+ </div>
+
+ <div id="burger" onclick="toggleMenu()">
+   <span></span><span></span><span></span>
+ </div>
+</nav>
+
+<div id="menuDrawer">
+ <a class="drawer-link" href="homepage.html">🏠 Home</a>
+ <a class="drawer-link" href="yearly.html">📅 Yearly Planner</a>
+ <a class="drawer-link" href="product.html">🛒 Products</a>
+ <a class="drawer-link" href="payment.html">🧾 Breakdown</a>
+</div>
+
+<h1 class="title">Everyday Essentials, Delivered</h1>
+
+<div class="grid">
+
+  <div class="card">
+    <img src="./toiletpaper.png">
+    <div class="card-title">Toilet Paper</div>
+    <div class="card-desc">
+      A household staple trusted by families everywhere.  
+      Reliable, consistent, and always stocked when you need it.
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="./toothpaste.png">
+    <div class="card-title">Toothpaste</div>
+    <div class="card-desc">
+      A year-round essential for every home.  
+      Fresh, dependable, and perfectly convenient.
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="./toothbrush.png">
+    <div class="card-title">Toothbrushes</div>
+    <div class="card-desc">
+      A simple refresh that families love.  
+      Consistent clean-feeling comfort, delivered without hassle.
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="./trashbag.png">
+    <div class="card-title">Trash Bags</div>
+    <div class="card-desc">
+      A basic necessity in every home.  
+      Strong, steady, and ready for everyday use.
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="./bodywash.png">
+    <div class="card-title">Body Wash</div>
+    <div class="card-desc">
+      A daily essential trusted by households.  
+      Clean, simple, and always on hand.
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="./detergent.png">
+    <div class="card-title">Laundry Detergent</div>
+    <div class="card-desc">
+      A year-long must-have for families.  
+      Reliable freshness that fits every routine.
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleMenu(){
+  menuDrawer.classList.toggle("open");
+  burger.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

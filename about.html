@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JustYearly — Why Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#050816;
+  font-family:'Inter',sans-serif;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  width:100%;
+  height:70px;
+  padding:22px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.28);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:fixed;
+  top:0;left:0;
+  z-index:50;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  font-size:24px;
+  font-weight:900;
+}
+
+.nav-logo{
+  width:42px;height:42px;
+  filter:drop-shadow(0 0 6px rgba(37,99,235,0.85));
+}
+
+/* ALWAYS SHOW BURGER */
+#burger{
+  width:36px;height:27px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+}
+#burger span{
+  width:100%;height:4px;
+  background:white;border-radius:6px;
+  transition:.3s ease;
+}
+#burger.active span:nth-child(1){
+  transform:translateY(11px) rotate(45deg);
+}
+#burger.active span:nth-child(2){opacity:0;}
+#burger.active span:nth-child(3){
+  transform:translateY(-11px) rotate(-45deg);
+}
+
+/* DRAWER */
+#menuDrawer{
+  position:fixed;
+  top:70px;right:-260px;
+  width:240px;
+  height:calc(100vh - 70px);
+  background:#0b1220;
+  padding:28px;
+  transition:.35s ease;
+  border-left:1px solid rgba(255,255,255,0.1);
+  z-index:200;
+}
+#menuDrawer.open{right:0;}
+.drawer-link{
+  display:block;
+  padding:16px 0;
+  font-size:20px;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  margin-bottom:14px;
+}
+
+/* ================= PAGE LAYOUT ================= */
+.wrapper{
+  max-width:950px;
+  margin:0 auto;
+  padding:120px 22px 80px;
+}
+
+/* SECTION */
+.section{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(16px);
+  border-radius:20px;
+  padding:32px;
+  margin-bottom:40px;
+  animation:fadeIn .7s ease;
+  box-shadow:0 0 25px rgba(37,99,235,0.25);
+}
+
+.section h2{
+  font-size:34px;
+  font-weight:900;
+  margin-bottom:14px;
+  text-shadow:0 0 12px rgba(37,99,235,0.7);
+}
+
+.section p{
+  font-size:17px;
+  opacity:.85;
+  line-height:1.55;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(22px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.top-title{
+  font-size:44px;
+  font-weight:900;
+  margin-bottom:24px;
+  text-align:center;
+  text-shadow:0 0 24px rgba(37,99,235,.6);
+}
+.subtitle{
+  text-align:center;
+  opacity:.75;
+  margin-bottom:40px;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand" onclick="location.href='homepage.html'">
+    <svg class="nav-logo" viewBox="0 0 120 120">
+      <rect x="10" y="25" width="100" height="85" rx="12" fill="#2563eb" stroke="white" stroke-width="6"/>
+      <rect x="10" y="25" width="100" height="22" fill="rgba(255,255,255,0.55)"/>
+      <rect x="32" y="10" width="10" height="20" rx="3" fill="white"/>
+      <rect x="78" y="10" width="10" height="20" rx="3" fill="white"/>
+      <text x="60" y="78" font-size="46" font-weight="900" text-anchor="middle" fill="white">$</text>
+    </svg>
+    JustYearly
+  </div>
+
+  <!-- BURGER ALWAYS -->
+  <div id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Drawer -->
+<div id="menuDrawer">
+  <a class="drawer-link" href="homepage.html">🏠 Home</a>
+  <a class="drawer-link" href="yearly.html">📅 Build Plan</a>
+  <a class="drawer-link" href="product.html">🛒 Products</a>
+  <a class="drawer-link" href="about.html">ℹ️ About</a>
+</div>
+
+<!-- CONTENT -->
+<div class="wrapper">
+
+  <h1 class="top-title">Why Families Choose JustYearly</h1>
+  <p class="subtitle">Smart Essentials. Real Savings. Zero Hassle.</p>
+
+  <div class="section">
+    <h2>Built For Busy Families</h2>
+    <p>We believe essentials should take care of themselves. No more last-minute store runs, overspending, or guessing how much your family needs...</p>
+  </div>
+
+  <div class="section">
+    <h2>Accurate Yearly Planning</h2>
+    <p>Our smart planning model creates a personalized essentials plan so you never run out...</p>
+  </div>
+
+  <div class="section">
+    <h2>Wholesale Savings Without Bulk Buying</h2>
+    <p>We negotiate supplier-level pricing normally unavailable to individual households...</p>
+  </div>
+
+  <div class="section">
+    <h2>Zero Stress</h2>
+    <p>No juggling multiple subscriptions. No confusing box models...</p>
+  </div>
+
+  <div class="section">
+    <h2>Trusted by All Households</h2>
+    <p>Large families, couples, students, seniors — everyone benefits from JustYearly.</p>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  menuDrawer.classList.toggle("open");
+  burger.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

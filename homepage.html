@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JustYearly — Essentials Delivered Smarter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#050816;
+  font-family:'Inter',sans-serif;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  width:100%;
+  height:70px;
+  padding:22px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.28);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:fixed;
+  top:0;left:0;
+  z-index:50;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  font-size:24px;
+  font-weight:900;
+}
+
+.nav-logo{
+  width:42px;height:42px;
+  filter:drop-shadow(0 0 6px rgba(34,197,94,0.9));
+}
+
+/* Accent bar */
+.top-accent{
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,#22c55e,#4ade80,#22c55e);
+  box-shadow:0 0 12px rgba(34,197,94,0.55);
+  position:fixed;
+  top:70px;
+  left:0;
+  z-index:49;
+}
+
+/* BURGER (always visible now) */
+#burger{
+  width:36px;height:27px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+}
+#burger span{
+  width:100%;height:4px;
+  background:white;border-radius:6px;
+  transition:.3s ease;
+}
+#burger.active span:nth-child(1){
+  transform:translateY(11px) rotate(45deg);
+}
+#burger.active span:nth-child(2){opacity:0;}
+#burger.active span:nth-child(3){
+  transform:translateY(-11px) rotate(-45deg);
+}
+
+/* DRAWER */
+#menuDrawer{
+  position:fixed;
+  top:74px;right:-260px;
+  width:240px;
+  height:calc(100vh - 74px);
+  background:#0b1220;
+  padding:28px;
+  transition:.35s ease;
+  border-left:1px solid rgba(255,255,255,0.1);
+  z-index:200;
+}
+#menuDrawer.open{right:0;}
+.drawer-link{
+  display:block;
+  padding:16px 0;
+  font-size:20px;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  margin-bottom:14px;
+}
+
+/* =============== HERO =============== */
+.hero{
+  margin-top:80px;
+  text-align:center;
+  padding:40px 20px;
+  background:radial-gradient(circle at top,
+     rgba(34,197,94,0.22),
+     rgba(37,99,235,0.12),
+     transparent 70%);
+}
+.hero h1{
+  font-size:42px;
+  font-weight:900;
+  margin-bottom:16px;
+}
+.hero p{
+  opacity:.75;
+  max-width:650px;
+  margin:0 auto 22px;
+  font-size:18px;
+}
+.hero button{
+  padding:18px 32px;
+  font-size:20px;
+  border:none;
+  border-radius:12px;
+  font-weight:800;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 22px rgba(37,99,235,0.6);
+  transition:.3s;
+}
+.hero button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 32px rgba(37,99,235,1);
+}
+
+/* =============== SECTION TITLE =============== */
+.section-title{
+  font-size:26px;
+  font-weight:900;
+  margin:40px 0 20px 0;
+  padding-left:10px;
+}
+
+/* =============== PRODUCT GRID =============== */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+  padding:0 20px;
+}
+
+.product-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s ease;
+  box-shadow:0 0 16px rgba(37,99,235,0.25);
+}
+.product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 32px rgba(37,99,235,0.55);
+}
+
+.product-card img{
+  width:100%;
+  max-width:180px;
+  height:auto;
+  margin-bottom:14px;
+  border-radius:10px;
+}
+
+.product-card h3{
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.product-card p{
+  font-size:15px;
+  opacity:.7;
+}
+
+/* SAVINGS SECTION */
+.savings{
+  text-align:center;
+  padding:36px 20px;
+  margin-top:50px;
+  background:rgba(255,255,255,0.04);
+  border-top:1px solid rgba(255,255,255,0.1);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.savings h2{
+  font-size:32px;
+  font-weight:900;
+}
+
+/* PARTICLES */
+#particles{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  opacity:0.15;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="brand" onclick="location.href='homepage.html'">
+    <svg class="nav-logo" viewBox="0 0 120 120">
+      <rect x="10" y="25" width="100" height="85" rx="12" fill="#22c55e" stroke="white" stroke-width="6"/>
+      <rect x="10" y="25" width="100" height="22" fill="rgba(255,255,255,0.55)"/>
+      <rect x="32" y="10" width="10" height="20" rx="3" fill="white"/>
+      <rect x="78" y="10" width="10" height="20" rx="3" fill="white"/>
+      <text x="60" y="78" font-size="46" font-weight="900" text-anchor="middle" fill="white">$</text>
+    </svg>
+    JustYearly
+  </div>
+
+  <!-- ALWAYS SHOW BURGER -->
+  <div id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="top-accent"></div>
+
+<!-- DRAWER MENU -->
+<div id="menuDrawer">
+  <a class="drawer-link" href="homepage.html">🏠 Home</a>
+  <a class="drawer-link" href="yearly.html">📅 Build Plan</a>
+  <a class="drawer-link" href="product.html">🛒 Products</a>
+  <a class="drawer-link" href="about.html">ℹ️ About</a>
+  <a class="drawer-link" href="howitworks.html">⚙️ How It Works</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Yearly Essentials, Delivered Smarter</h1>
+  <p>Families trust JustYearly to deliver the essentials they actually need — all calculated automatically using age, sex, and usage level.</p>
+  <button onclick="location.href='yearly.html'">Start Your Plan →</button>
+</div>
+
+<!-- SECTION: Bathroom Essentials -->
+<h2 class="section-title">Bathroom Essentials</h2>
+<div class="product-grid">
+  <div class="product-card" onclick="location.href='product.html'">
+    <img src="toiletpaper.png">
+    <h3>Toilet Paper</h3>
+    <p>Reliable, soft, and family-trusted.</p>
+  </div>
+
+  <div class="product-card" onclick="location.href='product.html'">
+    <img src="toothpaste.png">
+    <h3>Toothpaste</h3>
+    <p>Freshness and protection your home can count on.</p>
+  </div>
+
+  <div class="product-card" onclick="location.href='product.html'">
+    <img src="toothbrush.png">
+    <h3>Toothbrushes</h3>
+    <p>Simple, dependable brushing for all ages.</p>
+  </div>
+</div>
+
+<!-- SECTION: Home & Cleaning -->
+<h2 class="section-title">Home & Cleaning</h2>
+<div class="product-grid">
+  <div class="product-card" onclick="location.href='product.html'">
+    <img src="trashbag.png">
+    <h3>Trash Bags</h3>
+    <p>Strong, reliable, and built for daily family use.</p>
+  </div>
+
+  <div class="product-card" onclick="location.href='product.html'">
+    <img src="detergent.png">
+    <h3>Laundry Detergent</h3>
+    <p>Powerful cleaning without the premium price.</p>
+  </div>
+
+  <div class="product-card" onclick="location.href='product.html'">
+    <img src="bodywash.png">
+    <h3>Body Wash</h3>
+    <p>Refreshing scents perfect for everyday showers.</p>
+  </div>
+</div>
+
+<!-- SAVINGS SECTION -->
+<div class="savings">
+  <h2>Families Save an Average of $180/Year with JustYearly</h2>
+  <p style="opacity:.7;margin-top:8px;">Personalized recommendations. Free shipping. Zero hassle.</p>
+</div>
+
+<script>
+function toggleMenu(){
+  menuDrawer.classList.toggle("open");
+  burger.classList.toggle("active");
+}
+
+/* PARTICLES */
+const c = document.getElementById("particles");
+const ctx = c.getContext("2d");
+c.width = innerWidth;
+c.height = innerHeight;
+
+let dots = Array.from({length:60}, ()=>({
+  x: Math.random()*c.width,
+  y: Math.random()*c.height,
+  r: Math.random()*2+1,
+  dx: (Math.random()-0.5)*0.3,
+  dy: (Math.random()-0.5)*0.3
+}));
+
+function animate(){
+  ctx.clearRect(0,0,c.width,c.height);
+  dots.forEach(d=>{
+    ctx.beginPath();
+    ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,0.35)";
+    ctx.fill();
+    d.x+=d.dx; d.y+=d.dy;
+    if(d.x<0||d.x>c.width) d.dx*=-1;
+    if(d.y<0||d.y>c.height) d.dy*=-1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

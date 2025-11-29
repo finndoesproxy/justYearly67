@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — JustYearly</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#050816;
+  font-family:'Inter',sans-serif;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  width:100%;
+  height:70px;
+  padding:22px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.28);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:fixed;
+  top:0;left:0;
+  z-index:50;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  font-size:24px;
+  font-weight:900;
+}
+
+.nav-logo{
+  width:42px;height:42px;
+  filter:drop-shadow(0 0 6px rgba(37,99,235,0.85));
+}
+
+/* ALWAYS SHOW BURGER */
+#burger{
+  width:36px;height:27px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+}
+#burger span{
+  width:100%;height:4px;
+  background:white;border-radius:6px;
+  transition:.3s ease;
+}
+#burger.active span:nth-child(1){
+  transform:translateY(11px) rotate(45deg);
+}
+#burger.active span:nth-child(2){opacity:0;}
+#burger.active span:nth-child(3){
+  transform:translateY(-11px) rotate(-45deg);
+}
+
+/* DRAWER */
+#menuDrawer{
+  position:fixed;
+  top:70px;right:-260px;
+  width:240px;
+  height:calc(100vh - 70px);
+  background:#0b1220;
+  padding:28px;
+  transition:.35s ease;
+  border-left:1px solid rgba(255,255,255,0.1);
+  z-index:200;
+}
+#menuDrawer.open{right:0;}
+.drawer-link{
+  display:block;
+  padding:16px 0;
+  font-size:20px;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  margin-bottom:14px;
+}
+
+/* ================= PAGE LAYOUT ================= */
+.wrapper{
+  max-width:950px;
+  margin:0 auto;
+  padding:120px 22px 80px;
+}
+
+/* TITLE */
+.page-title{
+  font-size:44px;
+  font-weight:900;
+  text-align:center;
+  margin-bottom:20px;
+  text-shadow:0 0 22px rgba(37,99,235,.6);
+}
+
+.subtitle{
+  text-align:center;
+  font-size:18px;
+  opacity:.75;
+  margin-bottom:40px;
+}
+
+/* STEP BLOCKS */
+.step{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:32px;
+  border-radius:20px;
+  margin-bottom:40px;
+  backdrop-filter:blur(14px);
+  animation:fadeIn .7s ease;
+  box-shadow:0 0 25px rgba(37,99,235,0.22);
+}
+
+.step h2{
+  font-size:32px;
+  font-weight:900;
+  margin-bottom:10px;
+  text-shadow:0 0 12px rgba(37,99,235,0.7);
+}
+
+.step p{
+  font-size:17px;
+  opacity:.85;
+  line-height:1.55;
+  margin-top:8px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(22px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* CTA BUTTON */
+.start-btn{
+  display:block;
+  margin:40px auto 0;
+  padding:18px 34px;
+  font-size:20px;
+  border:none;
+  border-radius:12px;
+  font-weight:800;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 22px rgba(37,99,235,0.6);
+  transition:.3s ease;
+}
+
+.start-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 32px rgba(37,99,235,1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand" onclick="location.href='homepage.html'">
+    <svg class="nav-logo" viewBox="0 0 120 120">
+      <rect x="10" y="25" width="100" height="85" rx="12" fill="#2563eb" stroke="white" stroke-width="6"/>
+      <rect x="10" y="25" width="100" height="22" fill="rgba(255,255,255,0.55)"/>
+      <rect x="32" y="10" width="10" height="20" rx="3" fill="white"/>
+      <rect x="78" y="10" width="10" height="20" rx="3" fill="white"/>
+      <text x="60" y="78" font-size="46" font-weight="900" text-anchor="middle" fill="white">$</text>
+    </svg>
+    JustYearly
+  </div>
+
+  <!-- BURGER ALWAYS -->
+  <div id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- DRAWER -->
+<div id="menuDrawer">
+  <a class="drawer-link" href="homepage.html">🏠 Home</a>
+  <a class="drawer-link" href="yearly.html">📅 Build Plan</a>
+  <a class="drawer-link" href="product.html">🛒 Products</a>
+  <a class="drawer-link" href="about.html">ℹ️ About</a>
+  <a class="drawer-link" href="howitworks.html">⚙️ How It Works</a>
+</div>
+
+<!-- CONTENT -->
+<div class="wrapper">
+
+  <h1 class="page-title">How JustYearly Works</h1>
+  <p class="subtitle">From planning → to wholesale → to warehouse → to your doorstep.</p>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <h2>1. You Build Your Custom Plan</h2>
+    <p>You enter your household’s ages, sex, and usage level. Our system uses real-world consumption patterns to calculate exactly how many rolls, tubes, ounces, bottles, and bags your home will need for the full year.</p>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <h2>2. Your Order Is Sent to Our Team</h2>
+    <p>Once your yearly plan is complete, your personalized essentials blueprint is transmitted to our internal order queue. This isn’t a generic subscription box — it’s a precise essentials plan made just for your home.</p>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <h2>3. We Source Your Essentials at Wholesale Rates</h2>
+    <p>JustYearly gathers many household plans at once, allowing us to order from wholesale suppliers rather than paying traditional retail prices. We secure bulk quantities of toilet paper, toothpaste, toothbrushes, laundry detergent, body wash, and more.</p>
+    <p>This buying power means <strong>you save money without needing to store massive bulk packs in your home.</strong></p>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <h2>4. Everything Arrives at Our Warehouse</h2>
+    <p>Your essentials — along with many others being fulfilled — arrive at our centralized warehouse. This reduces packaging waste, shipping costs, and storage inefficiency compared to delivering each product separately.</p>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step">
+    <h2>5. We Break Your Yearly Plan Into Quarterly Bundles</h2>
+    <p>Storing a full year’s worth of essentials at home would overcrowd closets and bathrooms. Instead, we divide your yearly quantities into <strong>four neat quarterly shipments</strong>. Each bundle is prepared and organized based on your personal plan.</p>
+    <p>This approach ensures your home always has what it needs — without taking up unnecessary space.</p>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step">
+    <h2>6. Your Quarterly Deliveries Ship Free</h2>
+    <p>Every 3 months, your next essentials box ships automatically. You don’t have to reorder or track anything. It simply arrives when your household naturally needs a refill.</p>
+    <p>Less clutter. Less thinking. More peace of mind.</p>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="step">
+    <h2>7. A Smarter, More Affordable System</h2>
+    <p>By combining accurate planning, wholesale sourcing, centralized warehouse packing, and free quarterly shipping, JustYearly saves most families between <strong>$120–$260 per year</strong>.</p>
+    <p>It’s the simplest way to stay stocked without overpaying or overspending time at the store.</p>
+  </div>
+
+  <button class="start-btn" onclick="location.href='yearly.html'">Build Your Yearly Plan →</button>
+
+</div>
+
+<script>
+function toggleMenu(){
+  menuDrawer.classList.toggle("open");
+  burger.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
